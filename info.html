@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CURAIM 基本情報 | 資料作成者向けリファレンス</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+  :root {
+    --brand: #0ABAB5;
+    --brand-light: #e6f9f8;
+    --brand-mid: #b3ece9;
+    --brand-dark: #089490;
+    --coral: #FF6B35;
+    --coral-light: #fff0ea;
+    --dark: #1a1a2e;
+    --text: #2d2d3a;
+    --text-secondary: #6b7280;
+    --bg: #fafbfc;
+    --white: #ffffff;
+    --border: #e5e7eb;
+    --border-light: #f3f4f6;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.06);
+    --shadow-lg: 0 12px 40px rgba(0,0,0,0.08);
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: 'Noto Sans JP', 'Inter', -apple-system, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── NAV ─── */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    transition: box-shadow .3s;
+  }
+  .nav.scrolled { box-shadow: var(--shadow-md); }
+  .nav-inner {
+    max-width: 1200px; margin: 0 auto;
+    padding: 0 32px; height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-brand {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700; font-size: 1.25rem;
+    letter-spacing: 0.08em; color: var(--brand);
+  }
+  .nav-brand span { color: var(--text-secondary); font-weight: 400; font-size: 0.8rem; letter-spacing: 0; margin-left: 12px; }
+  .nav-links { display: flex; gap: 4px; overflow-x: auto; }
+  .nav-links a {
+    font-size: 0.78rem; color: var(--text-secondary);
+    text-decoration: none; padding: 6px 12px;
+    border-radius: 8px; white-space: nowrap;
+    transition: all .2s;
+  }
+  .nav-links a:hover, .nav-links a.active {
+    background: var(--brand-light); color: var(--brand-dark);
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    margin-top: 64px;
+    background: linear-gradient(135deg, var(--brand) 0%, #07908c 100%);
+    padding: 80px 32px 64px;
+    color: white; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.12) 0%, transparent 60%),
+                radial-gradient(circle at 70% 80%, rgba(255,255,255,0.08) 0%, transparent 50%);
+  }
+  .hero-content { position: relative; z-index: 1; }
+  .hero h1 {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    font-weight: 700; letter-spacing: 0.1em;
+    margin-bottom: 8px;
+  }
+  .hero .tagline {
+    font-size: 1.1rem; font-weight: 300;
+    opacity: 0.9; letter-spacing: 0.15em; margin-bottom: 24px;
+  }
+  .hero .subtitle {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    padding: 8px 24px; border-radius: 100px;
+    font-size: 0.85rem; font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+
+  /* ─── MAIN ─── */
+  .main { max-width: 1200px; margin: 0 auto; padding: 48px 32px 120px; }
+
+  /* ─── SECTION ─── */
+  .section {
+    margin-bottom: 56px;
+    scroll-margin-top: 80px;
+  }
+  .section-header {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 28px; padding-bottom: 16px;
+    border-bottom: 2px solid var(--brand-light);
+  }
+  .section-num {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem; font-weight: 700;
+    color: var(--brand); background: var(--brand-light);
+    width: 36px; height: 36px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    letter-spacing: 0.03em; flex-shrink: 0;
+  }
+  .section-title {
+    font-size: 1.4rem; font-weight: 700; color: var(--dark);
+    letter-spacing: 0.02em;
+  }
+
+  /* ─── SUBSECTION ─── */
+  .subsection { margin-bottom: 32px; }
+  .subsection-title {
+    font-size: 1rem; font-weight: 600; color: var(--brand-dark);
+    margin-bottom: 16px; padding-left: 14px;
+    border-left: 3px solid var(--brand);
+  }
+
+  /* ─── CARD ─── */
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: box-shadow .3s, transform .3s;
+  }
+  .card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+  .card-body { padding: 28px; }
+
+  /* ─── TABLE ─── */
+  .table-wrap {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .table-wrap:hover { box-shadow: var(--shadow-md); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  thead { background: var(--brand-light); }
+  thead th {
+    padding: 14px 20px; text-align: left;
+    font-weight: 600; color: var(--brand-dark);
+    font-size: 0.8rem; letter-spacing: 0.04em;
+    text-transform: uppercase; border-bottom: 2px solid var(--brand-mid);
+  }
+  tbody td {
+    padding: 14px 20px; border-bottom: 1px solid var(--border-light);
+    vertical-align: top;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: var(--brand-light); }
+  td:first-child { font-weight: 500; color: var(--dark); white-space: nowrap; }
+  .highlight-row { background: rgba(10,186,181,0.04); }
+  .highlight-row td { font-weight: 600; color: var(--brand-dark); }
+
+  /* ─── KPI GRID ─── */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px; margin-bottom: 24px;
+  }
+  .kpi-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 24px; text-align: center;
+    transition: all .3s;
+  }
+  .kpi-card:hover { border-color: var(--brand); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+  .kpi-value {
+    font-family: 'Inter', sans-serif;
+    font-size: 2rem; font-weight: 700;
+    color: var(--brand); line-height: 1.2; margin-bottom: 6px;
+  }
+  .kpi-label { font-size: 0.78rem; color: var(--text-secondary); font-weight: 500; }
+
+  /* ─── TAG / BADGE ─── */
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 14px; border-radius: 100px;
+    font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+  .badge-brand { background: var(--brand-light); color: var(--brand-dark); }
+  .badge-coral { background: var(--coral-light); color: var(--coral); }
+
+  /* ─── MECHANISM CARDS ─── */
+  .mech-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px; margin-bottom: 24px;
+  }
+  .mech-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 24px;
+    border-top: 3px solid var(--brand);
+    transition: all .3s;
+  }
+  .mech-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+  .mech-num {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem; font-weight: 700;
+    color: white; background: var(--brand);
+    width: 28px; height: 28px; border-radius: 8px;
+    display: inline-flex; align-items: center; justify-content: center;
+    margin-bottom: 12px;
+  }
+  .mech-title { font-weight: 700; font-size: 0.95rem; color: var(--dark); margin-bottom: 8px; }
+  .mech-mineral { font-size: 0.8rem; color: var(--brand-dark); font-weight: 500; margin-bottom: 6px; }
+  .mech-desc { font-size: 0.82rem; color: var(--text-secondary); }
+
+  /* ─── FLOW ─── */
+  .flow-steps {
+    display: flex; flex-direction: column; gap: 0;
+    position: relative; padding-left: 28px;
+  }
+  .flow-step {
+    position: relative; padding: 16px 0 16px 24px;
+    border-left: 2px solid var(--brand-mid);
+  }
+  .flow-step:last-child { border-left-color: transparent; }
+  .flow-step::before {
+    content: ''; position: absolute; left: -8px; top: 20px;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--brand); border: 3px solid var(--white);
+    box-shadow: 0 0 0 2px var(--brand);
+  }
+  .flow-label { font-weight: 600; color: var(--dark); font-size: 0.9rem; }
+  .flow-detail { font-size: 0.82rem; color: var(--text-secondary); }
+  .flow-time { font-size: 0.75rem; color: var(--brand); font-weight: 600; }
+
+  /* ─── COMPLIANCE LIST ─── */
+  .compliance-list { list-style: none; }
+  .compliance-list li {
+    padding: 12px 16px; margin-bottom: 8px;
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 0.88rem; line-height: 1.7;
+    position: relative; padding-left: 40px;
+    transition: all .2s;
+  }
+  .compliance-list li:hover { border-color: var(--brand); background: var(--brand-light); }
+  .compliance-list li::before {
+    content: ''; position: absolute; left: 14px; top: 16px;
+    width: 8px; height: 8px; border-radius: 2px;
+    background: var(--coral); transform: rotate(45deg);
+  }
+
+  /* ─── REVENUE TREE ─── */
+  .tree {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 28px;
+    font-family: 'Inter', 'Noto Sans JP', sans-serif;
+    font-size: 0.9rem;
+  }
+  .tree-root { font-weight: 700; color: var(--dark); margin-bottom: 12px; }
+  .tree-branch { padding-left: 24px; border-left: 2px dashed var(--brand-mid); }
+  .tree-item {
+    padding: 8px 0; color: var(--text);
+    position: relative;
+  }
+  .tree-item::before {
+    content: ''; position: absolute; left: -24px; top: 16px;
+    width: 16px; height: 0; border-top: 2px dashed var(--brand-mid);
+  }
+  .tree-item strong { color: var(--brand-dark); }
+
+  /* ─── ASSET TABLE ─── */
+  .asset-table td:first-child { font-family: monospace; font-size: 0.82rem; color: var(--coral); }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    text-align: center; padding: 40px 32px;
+    color: var(--text-secondary); font-size: 0.8rem;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero { padding: 60px 20px 48px; }
+    .main { padding: 32px 16px 80px; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .mech-grid { grid-template-columns: 1fr; }
+    table { font-size: 0.82rem; }
+    thead th, tbody td { padding: 10px 14px; }
+    td:first-child { white-space: normal; }
+  }
+
+  /* ─── PRINT ─── */
+  @media print {
+    .nav { display: none; }
+    .hero { margin-top: 0; padding: 40px 20px; }
+    .card:hover, .kpi-card:hover, .mech-card:hover, .table-wrap:hover { box-shadow: none; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <div class="nav-brand">CURAIM <span>基本情報リファレンス</span></div>
+    <div class="nav-links">
+      <a href="#company">会社</a>
+      <a href="#brand">ブランド</a>
+      <a href="#partner">パートナー</a>
+      <a href="#gamma">GAMMA</a>
+      <a href="#products">商品</a>
+      <a href="#treatment">施術</a>
+      <a href="#tech">技術</a>
+      <a href="#results">実績</a>
+      <a href="#revenue">収益</a>
+      <a href="#compliance">法務</a>
+      <a href="#assets">素材</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-content">
+    <h1>CURAIM</h1>
+    <p class="tagline">美と健康、そしてその先へ</p>
+    <span class="subtitle">資料作成者向けリファレンス</span>
+  </div>
+</header>
+
+<main class="main">
+
+<!-- 1. 会社情報 -->
+<section class="section" id="company">
+  <div class="section-header">
+    <div class="section-num">01</div>
+    <h2 class="section-title">会社情報</h2>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>項目</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td>運営会社</td><td>MEGAMI合同会社</td></tr>
+        <tr><td>本社所在地</td><td>鹿児島県霧島市</td></tr>
+        <tr><td>事業内容</td><td>CURAIMブランドの日本展開統括（韓国ETS-HAYYIM社の日本マスターパートナー）</td></tr>
+        <tr><td>直営店舗</td><td>Li'a Lecil（リア ルシル）→ 2026年4月以降「CURAIM BEAUTY / CURAIM HEALTH」にリニューアル予定</td></tr>
+        <tr><td>直営店所在地</td><td>鹿児島県霧島市国分野口東8 TSUTAYA BOOKSTORE霧島 2F</td></tr>
+        <tr><td>公式サイト</td><td><a href="https://curaim.co.jp/" target="_blank" style="color:var(--brand);text-decoration:none;font-weight:500;">https://curaim.co.jp/</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 2. ブランド情報 -->
+<section class="section" id="brand">
+  <div class="section-header">
+    <div class="section-num">02</div>
+    <h2 class="section-title">ブランド情報</h2>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>項目</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td>正式名称</td><td>CURAIM（キュライム）</td></tr>
+        <tr><td>語源</td><td>ラテン語 <strong>CURA</strong>（治療）+ ヘブライ語 <strong>HAYYIM</strong>（生命）の造語</td></tr>
+        <tr><td>タグライン</td><td>「美と健康、そしてその先へ」</td></tr>
+        <tr><td>ポジショニング</td><td>再生美容 × スカルプビューティのトータル美容ブランド</td></tr>
+        <tr><td>特徴</td><td>日本初上陸の韓国発美容ブランド。育毛管理と美肌管理の両方を1回の施術で同時提供可能</td></tr>
+        <tr><td>ブランドカラー</td><td><span style="display:inline-block;width:14px;height:14px;background:#0ABAB5;border-radius:4px;vertical-align:middle;margin-right:6px;"></span>ティファニーブルー (#0ABAB5)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 3. パートナー -->
+<section class="section" id="partner">
+  <div class="section-header">
+    <div class="section-num">03</div>
+    <h2 class="section-title">パートナー情報（ETS-HAYYIM）</h2>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>項目</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td>韓国側企業名</td><td>ETS-HAYYIM（エッツハイム）</td></tr>
+        <tr><td>関係性</td><td>MEGAMI合同会社がマスター契約を締結し、日本展開の権利を保有</td></tr>
+        <tr><td>GAMMA製造</td><td>天然鉱物（鉱石）を砕いて製造。リードタイムは発注から約6ヶ月</td></tr>
+        <tr><td>臨床実績</td><td>韓国では2019年から医療分野で治療目的としてGAMMA成分が臨床使用</td></tr>
+        <tr><td>韓国パーティー</td><td>2026年6月29日〜7月1日 ソウル開催。売上/ビフォーアフターランキング発表（世界大会的位置付け）</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 4. GAMMA -->
+<section class="section" id="gamma">
+  <div class="section-header">
+    <div class="section-num">04</div>
+    <h2 class="section-title">GAMMA（ガンマ）の詳細</h2>
+  </div>
+
+  <div class="subsection">
+    <h3 class="subsection-title">基本情報</h3>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;">
+      <span class="badge badge-brand">韓国特許 2件取得</span>
+      <span class="badge badge-brand">米国FDA認証</span>
+      <span class="badge badge-brand">2019年〜臨床使用</span>
+      <span class="badge badge-brand">100%天然鉱物由来</span>
+      <span class="badge badge-brand">50nm ナノ粒子</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>項目</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td>正式名称</td><td>GAMMA+（ガンマプラス）/ GAMMA&#8482;</td></tr>
+          <tr><td>成分特性</td><td>100%自然鉱物由来の純無機質原料（天然鉱物から抽出・精製されたミネラル複合体）</td></tr>
+          <tr><td>特許番号</td><td>韓国特許 第10-2072948号、第10-2072947号</td></tr>
+          <tr><td>特許名称</td><td>「炎症治療用、傷の治療または皮膚再生薬学組成物」</td></tr>
+          <tr><td>粒子サイズ</td><td>ナノサイズ（50nm）に微細化。特許イオン化技術</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3 class="subsection-title">4大作用メカニズム</h3>
+    <div class="mech-grid">
+      <div class="mech-card">
+        <div class="mech-num">1</div>
+        <div class="mech-title">細胞の正常化</div>
+        <div class="mech-mineral">亜鉛(Zn) + マグネシウム(Mg)</div>
+        <div class="mech-desc">ATP生成促進、ミトコンドリア機能最適化</div>
+      </div>
+      <div class="mech-card">
+        <div class="mech-num">2</div>
+        <div class="mech-title">炎症改善</div>
+        <div class="mech-mineral">セレニウム(Se) + 銅イオン(Cu2+)</div>
+        <div class="mech-desc">活性酸素除去、IL-6/TNF-alpha抑制</div>
+      </div>
+      <div class="mech-card">
+        <div class="mech-num">3</div>
+        <div class="mech-title">血行促進</div>
+        <div class="mech-mineral">カルシウム(Ca2+) + カリウム(K+)</div>
+        <div class="mech-desc">毛細血管拡張、酸素飽和度向上</div>
+      </div>
+      <div class="mech-card">
+        <div class="mech-num">4</div>
+        <div class="mech-title">皮膚吸収力の向上</div>
+        <div class="mech-mineral">特許イオン化技術</div>
+        <div class="mech-desc">50nmナノ粒子が皮膚バリアを通過し真皮層まで到達</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3 class="subsection-title">天然複合物（3つの水）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>天然成分</th><th>主要活性成分</th><th>効果</th></tr></thead>
+        <tbody>
+          <tr><td>高麗人参水</td><td>ジンセノサイド（サポニン）</td><td>抗酸化作用、保湿効果</td></tr>
+          <tr><td>ミルラ水</td><td>テルペノイド、セスキテルペン</td><td>抗菌、抗炎症、血行改善</td></tr>
+          <tr><td>芍薬根水</td><td>ペオニフロリン、ペオノール</td><td>鎮痛、バリア強化、コラーゲン保護</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3 class="subsection-title">SN SERUM PLUS 追加特許</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>項目</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td>特許成分</td><td>LDN C-EXOSOME（初乳エクソソーム）</td></tr>
+          <tr><td>特許番号</td><td>韓国特許 第10-2523065号</td></tr>
+          <tr><td>特徴</td><td>哺乳類の初乳に含まれるエクソソーム。肌と頭皮の両方に多面的な効果</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 5. 商品 -->
+<section class="section" id="products">
+  <div class="section-header">
+    <div class="section-num">05</div>
+    <h2 class="section-title">全商品リスト</h2>
+  </div>
+
+  <div class="subsection">
+    <h3 class="subsection-title">機器（MACHINE）4種</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>機器名</th><th>技術</th><th>主な仕様</th><th>定価（税込）</th></tr></thead>
+        <tbody>
+          <tr><td>PLASMA</td><td>低温プラズマ（30〜40℃制御）、DBD方式</td><td>浸透率約30倍以上。FDA認証。スキン/スカルプ両対応</td><td><strong>2,200,000円</strong></td></tr>
+          <tr><td>PHYSIO SHOT</td><td>エアインジェクション（完全無針）</td><td>FACE/BODYモード。痛み・ダウンタイムほぼゼロ</td><td><strong>1,650,000円</strong></td></tr>
+          <tr><td>PDT LAMP</td><td>LED光線力学療法</td><td>4色（Red 635nm / Yellow 590nm / Blue 415nm / Purple 308nm）</td><td><strong>330,000円</strong></td></tr>
+          <tr><td>MTS ROLLER</td><td>特許三角ニードル</td><td>スキン+スカルプ両対応。痛み軽減・浸透効率向上</td><td><strong>13,200円</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3 class="subsection-title">スキンケア製品 11種</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>製品名</th><th>種別</th><th>容量</th><th>定価（税込）</th></tr></thead>
+        <tbody>
+          <tr><td>ALL IN ONE PURE CLEANSER</td><td>クレンジング・洗顔料</td><td>200ml</td><td>16,500円</td></tr>
+          <tr><td>REPAIR AMPOULE TONER</td><td>化粧水</td><td>200ml</td><td>24,200円</td></tr>
+          <tr class="highlight-row"><td>R SKIN SERUM PLUS</td><td>美容液（フラッグシップ）</td><td>6ml&times;5本</td><td>86,900円</td></tr>
+          <tr><td>C SKIN SERUM</td><td>ビタミンC美容液</td><td>10ml&times;5本</td><td>36,300円</td></tr>
+          <tr class="highlight-row"><td>SN SERUM PLUS</td><td>凍結乾燥パウダー型セラム</td><td>5本</td><td>77,000円</td></tr>
+          <tr><td>REPAIR CELL CREAM</td><td>保湿クリーム</td><td>80g / 30g</td><td>30,800円 / 31,427円</td></tr>
+          <tr><td>MELAOLLIN AMPOULE</td><td>メラニンケア特化</td><td>50ml</td><td>60,500円</td></tr>
+          <tr><td>MASK30</td><td>フェイスマスク</td><td>10枚</td><td>18,128円</td></tr>
+          <tr><td>HC30 CAPSULE</td><td>濃縮美容カプセル</td><td>8個</td><td>24,178円</td></tr>
+          <tr><td>REJUVER TIGHTNING 15</td><td>引き締め特化アンプル</td><td>5ml&times;10本</td><td>132,000円</td></tr>
+          <tr><td>LINE FIT</td><td>フェイスライン特化</td><td>2ml&times;10本</td><td>75,900円</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3 class="subsection-title">スカルプケア製品 3種</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>製品名</th><th>種別</th><th>容量</th><th>定価（税込）</th></tr></thead>
+        <tbody>
+          <tr><td>SCALP AMPOULE</td><td>育毛特化頭皮用</td><td>10ml&times;5本</td><td>36,300円</td></tr>
+          <tr><td>SCALP MIST</td><td>頭皮用ミスト</td><td>120ml</td><td>20,350円</td></tr>
+          <tr><td>GAL VANIC</td><td>ガルバニック電流デバイス</td><td>-</td><td>71,313円</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3 class="subsection-title">ホームケア製品 / その他消耗品</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>製品名</th><th>容量</th><th>定価（税込）</th></tr></thead>
+        <tbody>
+          <tr><td>スカルプシャンプー</td><td>400ml</td><td>20,350円</td></tr>
+          <tr><td>HYAL FANTASTICK</td><td>7本</td><td>39,600円</td></tr>
+          <tr><td>マスシート</td><td>60枚</td><td>3,520円</td></tr>
+          <tr><td>マスクシート</td><td>25枚</td><td>2,750円</td></tr>
+          <tr><td>マスクパックブラシ</td><td>-</td><td>979円</td></tr>
+          <tr><td>ガルバニック用ブラシ</td><td>-</td><td>2,200円</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 6. 施術 -->
+<section class="section" id="treatment">
+  <div class="section-header">
+    <div class="section-num">06</div>
+    <h2 class="section-title">施術メニュー</h2>
+  </div>
+
+  <div class="subsection">
+    <h3 class="subsection-title">施術カテゴリ</h3>
+    <div class="mech-grid">
+      <div class="mech-card"><div class="mech-num">1</div><div class="mech-title">美肌管理</div><div class="mech-desc">コラーゲン再生促進、水光肌ケア、ニキビ跡・シミ・シワ改善</div></div>
+      <div class="mech-card"><div class="mech-num">2</div><div class="mech-title">育毛・スカルプケア</div><div class="mech-desc">抜け毛抑制・薄毛対策、頭頂部ボリュームアップ、頭皮環境改善</div></div>
+      <div class="mech-card"><div class="mech-num">3</div><div class="mech-title">まつ毛育毛</div><div class="mech-desc">GAMMA成分とプラズマ導入によるまつ毛の成長促進</div></div>
+      <div class="mech-card"><div class="mech-num">4</div><div class="mech-title">痛み管理</div><div class="mech-desc">GAMMAの抗炎症作用を活用した身体の痛みケア</div></div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3 class="subsection-title">施術時間・価格・利益率</h3>
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-value">¥55,000</div><div class="kpi-label">育毛施術（定価）</div></div>
+      <div class="kpi-card"><div class="kpi-value">85%</div><div class="kpi-label">育毛 利益率</div></div>
+      <div class="kpi-card"><div class="kpi-value">¥33,000</div><div class="kpi-label">美肌施術（定価）</div></div>
+      <div class="kpi-card"><div class="kpi-value">67%</div><div class="kpi-label">美肌 利益率</div></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>メニュー</th><th>所要時間</th><th>定価（税込）</th></tr></thead>
+        <tbody>
+          <tr class="highlight-row"><td>育毛施術</td><td>約90〜120分（4フェーズ制）</td><td>55,000円</td></tr>
+          <tr class="highlight-row"><td>美肌施術</td><td>約90〜120分（7ステップ制）</td><td>33,000円</td></tr>
+          <tr><td>コラーゲン再生ケア</td><td>-</td><td>8,800〜14,900円</td></tr>
+          <tr><td>白玉水光肌ケア</td><td>-</td><td>初回18,000円</td></tr>
+          <tr><td>薄毛治療体験</td><td>-</td><td>29,800円</td></tr>
+          <tr><td>カウンセリング</td><td>-</td><td>980円</td></tr>
+          <tr><td>初回施術（実店舗）</td><td>-</td><td>27,500円</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3 class="subsection-title">育毛施術フロー（4フェーズ）</h3>
+    <div class="flow-steps">
+      <div class="flow-step"><div class="flow-label">PHASE 1 ── 頭皮診断+クレンジング</div><div class="flow-detail">スカルプアンプルSTEP1・2</div><div class="flow-time">20〜25分</div></div>
+      <div class="flow-step"><div class="flow-label">PHASE 2 ── プラズマ照射+導入+フィジオショット</div><div class="flow-detail">SN SERUM / スカルプアンプル導入</div><div class="flow-time">30〜40分</div></div>
+      <div class="flow-step"><div class="flow-label">PHASE 3 ── 頭皮再生（鎮静・修復）</div><div class="flow-detail">鎮静ケア</div><div class="flow-time">15〜20分</div></div>
+      <div class="flow-step"><div class="flow-label">PHASE 4 ── LED仕上げ（PDT LAMP）</div><div class="flow-detail">光線療法で仕上げ</div><div class="flow-time">15〜20分</div></div>
+    </div>
+  </div>
+
+  <div class="subsection" style="margin-top:32px;">
+    <h3 class="subsection-title">肌管理施術フロー（7ステップ）</h3>
+    <div class="flow-steps">
+      <div class="flow-step"><div class="flow-label">STEP 1 ── カウンセリング・同意確認</div><div class="flow-time">10〜15分</div></div>
+      <div class="flow-step"><div class="flow-label">STEP 2 ── クレンジング</div><div class="flow-detail">ALL IN ONE PURE CLEANSER</div><div class="flow-time">10〜15分</div></div>
+      <div class="flow-step"><div class="flow-label">STEP 3 ── プラズマ導入</div><div class="flow-time">15〜20分</div></div>
+      <div class="flow-step"><div class="flow-label">STEP 4 ── セラム・エッセンス導入</div><div class="flow-detail">フィジオショット併用時 +5〜10分</div><div class="flow-time">15〜20分</div></div>
+      <div class="flow-step"><div class="flow-label">STEP 5 ── LED照射（PDT LAMP）</div><div class="flow-time">15〜20分</div></div>
+      <div class="flow-step"><div class="flow-label">STEP 6 ── マスク・鎮静（MASK30）</div><div class="flow-time">10〜15分</div></div>
+      <div class="flow-step"><div class="flow-label">STEP 7 ── 仕上げ・アフターカウンセリング</div><div class="flow-time">10〜15分</div></div>
+    </div>
+  </div>
+
+  <div class="subsection" style="margin-top:32px;">
+    <h3 class="subsection-title">推奨施術頻度</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>目的</th><th>推奨頻度</th><th>推奨回数</th></tr></thead>
+        <tbody>
+          <tr><td>集中改善期（初期）</td><td>2週間に1回</td><td>8〜10回を1クール</td></tr>
+          <tr><td>維持期</td><td>月1回</td><td>継続</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 7. 技術 -->
+<section class="section" id="tech">
+  <div class="section-header">
+    <div class="section-num">07</div>
+    <h2 class="section-title">導入技術の比較データ</h2>
+  </div>
+
+  <div class="subsection">
+    <h3 class="subsection-title">浸透技術比較</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>技術</th><th>浸透率</th><th>痛み</th><th>ダウンタイム</th></tr></thead>
+        <tbody>
+          <tr><td>イオン導入</td><td>1〜2倍</td><td>なし</td><td>なし</td></tr>
+          <tr><td>エレクトロポレーション</td><td>約20倍</td><td>軽微</td><td>なし</td></tr>
+          <tr class="highlight-row"><td>プラズマ導入（CURAIM）</td><td><strong>約30倍以上</strong></td><td><strong>なし</strong></td><td><strong>なし</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3 class="subsection-title">プラズマ施術の臨床データ</h3>
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-value">45%</div><div class="kpi-label">頭皮の血液循環改善</div></div>
+      <div class="kpi-card"><div class="kpi-value">35%</div><div class="kpi-label">毛包細胞の活性化向上</div></div>
+      <div class="kpi-card"><div class="kpi-value">67%</div><div class="kpi-label">髪の根元の強化向上</div></div>
+      <div class="kpi-card"><div class="kpi-value">30〜40℃</div><div class="kpi-label">肌表面温度（体温程度に制御）</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. 実績 -->
+<section class="section" id="results">
+  <div class="section-header">
+    <div class="section-num">08</div>
+    <h2 class="section-title">導入実績</h2>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi-card"><div class="kpi-value">100+</div><div class="kpi-label">導入店舗数（1年以内）</div></div>
+    <div class="kpi-card"><div class="kpi-value">80%+</div><div class="kpi-label">リピート率</div></div>
+    <div class="kpi-card"><div class="kpi-value">660万円</div><div class="kpi-label">導入費用</div></div>
+    <div class="kpi-card"><div class="kpi-value">2日間</div><div class="kpi-label">研修期間</div></div>
+  </div>
+</section>
+
+<!-- 9. 収益 -->
+<section class="section" id="revenue">
+  <div class="section-header">
+    <div class="section-num">09</div>
+    <h2 class="section-title">収益モデル（導入サロン視点）</h2>
+  </div>
+
+  <div class="subsection">
+    <h3 class="subsection-title">顧客LTV</h3>
+    <div class="kpi-grid">
+      <div class="kpi-card" style="border:2px solid var(--brand);"><div class="kpi-value" style="font-size:2.4rem;">¥327,600</div><div class="kpi-label">顧客1人あたり年間LTV</div></div>
+      <div class="kpi-card"><div class="kpi-value">¥150,000</div><div class="kpi-label">コース契約（46%）</div></div>
+      <div class="kpi-card"><div class="kpi-value">¥117,600</div><div class="kpi-label">メンテナンス12ヶ月（36%）</div></div>
+      <div class="kpi-card"><div class="kpi-value">¥60,000</div><div class="kpi-label">ホームケア12ヶ月（18%）</div></div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3 class="subsection-title">集客KPI目標</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>指標</th><th>目標</th></tr></thead>
+        <tbody>
+          <tr><td>CPA目標</td><td>10,000円以下</td></tr>
+          <tr><td>カウンセリング→成約率</td><td>30%以上</td></tr>
+          <tr><td>リピート率（既存客）</td><td>80%以上</td></tr>
+          <tr><td>月間店販売上</td><td>30万円以上</td></tr>
+          <tr><td>紹介経由の新規客比率</td><td>20%以上（6ヶ月後目標）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3 class="subsection-title">収益構造</h3>
+    <div class="tree">
+      <div class="tree-root">導入サロンの収益源（3つ）</div>
+      <div class="tree-branch">
+        <div class="tree-item"><strong>施術売上</strong> ── &yen;8,800〜&yen;55,000/回</div>
+        <div class="tree-item"><strong>ホームケア店販売上</strong> ── &yen;3,000〜&yen;15,000/月・顧客</div>
+        <div class="tree-item"><strong>会員プログラム</strong> ── 月額制メンテナンス</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. コンプライアンス -->
+<section class="section" id="compliance">
+  <div class="section-header">
+    <div class="section-num">10</div>
+    <h2 class="section-title">コンプライアンス対応</h2>
+  </div>
+
+  <div class="subsection">
+    <h3 class="subsection-title">薬機法</h3>
+    <ul class="compliance-list">
+      <li>CURAIMの製品は日本では「化粧品」に該当</li>
+      <li>化粧品で認められた56の効能効果の範囲内でのみ表現可能</li>
+      <li>GAMMA+の韓国特許名称「炎症治療用...」を消費者向け広告にそのまま使用すると薬機法違反の可能性</li>
+      <li>「育毛」「発毛」「脱毛予防」の表現は使用不可（医薬部外品の範囲）</li>
+      <li>プラズマ機器は「美容機器」として販売。医療機器的な効能効果を謳うことは不可</li>
+      <li>Before/After写真は「個人の感想であり効果を保証するものではない」旨を明記。写真加工禁止</li>
+    </ul>
+  </div>
+
+  <div class="subsection">
+    <h3 class="subsection-title">景品表示法</h3>
+    <ul class="compliance-list">
+      <li>優良誤認表示の禁止：合理的根拠のない効果効能の表示禁止</li>
+      <li>有利誤認表示の禁止：常時適用する価格を「期間限定」と表示することは禁止</li>
+      <li>不実証広告規制：消費者庁から15日以内に合理的根拠の提出を求められる可能性</li>
+      <li>ステマ規制（令和5年10月施行）：投稿依頼時は「PR」「広告」等の表示が必要</li>
+    </ul>
+  </div>
+
+  <div class="subsection">
+    <h3 class="subsection-title">特商法</h3>
+    <ul class="compliance-list">
+      <li>エステティック施術は「特定継続的役務提供」に該当（期間1ヶ月超・総額5万円超）</li>
+      <li>契約前の概要書面 + 契約時の契約書面の交付義務</li>
+      <li>クーリング・オフ制度：契約書面受領日から8日間</li>
+      <li>中途解約権の保障：解約料上限は2万円または契約残額の10%のいずれか低い方</li>
+    </ul>
+  </div>
+
+  <div class="subsection">
+    <h3 class="subsection-title">違反時のリスク</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>法令</th><th>リスク</th></tr></thead>
+        <tbody>
+          <tr><td><span class="badge badge-coral">特商法</span></td><td>業務停止命令（最大2年間）、3年以下の懲役又は300万円以下の罰金（法人は1億円以下）</td></tr>
+          <tr><td><span class="badge badge-coral">薬機法</span></td><td>2年以下の懲役又は200万円以下の罰金</td></tr>
+          <tr><td><span class="badge badge-coral">景表法</span></td><td>課徴金納付命令（売上額の3%）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 11. 画像素材 -->
+<section class="section" id="assets">
+  <div class="section-header">
+    <div class="section-num">11</div>
+    <h2 class="section-title">画像素材の所在</h2>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>フォルダ</th><th>内容</th><th>枚数</th></tr></thead>
+      <tbody>
+        <tr><td>クリエイティブ/商材素材/</td><td>全商品・機器の製品写真</td><td>96枚</td></tr>
+        <tr><td>クリエイティブ/Before:After/</td><td>肌管理・育毛のBefore/After写真</td><td>208枚</td></tr>
+        <tr><td>CURAIM/</td><td>ロゴデータ（カラー/モノクロ/オレンジ/FDA認証マーク）</td><td>22枚</td></tr>
+        <tr><td>クリエイティブ/小冊子/assets/</td><td>図解（肌断面図、プラズマメカニズム等）</td><td>6枚</td></tr>
+        <tr><td>クリエイティブ/physio-shot-lp/images/</td><td>フィジオショットLP用画像</td><td>55枚</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="subsection" style="margin-top:24px;">
+    <h3 class="subsection-title">主要画像ファイル名（商材素材フォルダ内）</h3>
+    <div class="table-wrap asset-table">
+      <table>
+        <thead><tr><th>ファイル名パターン</th><th>商品</th></tr></thead>
+        <tbody>
+          <tr><td>Rスキンセラム_*.jpg</td><td>R Skin Serum</td></tr>
+          <tr><td>Rスキンクリーム100g_*.jpg</td><td>R Skin Cream 100g</td></tr>
+          <tr><td>Cスキンセラム_*.jpg</td><td>C Skin Serum</td></tr>
+          <tr><td>SNスキンセラムプラス_*.jpg</td><td>SN Skin Serum Plus</td></tr>
+          <tr><td>スカルプセラム_*.jpg</td><td>Scalp Serum</td></tr>
+          <tr><td>スカルプシャンプー_*.jpg</td><td>Scalp Shampoo</td></tr>
+          <tr><td>スカルプミスト_*.jpg</td><td>Scalp Mist</td></tr>
+          <tr><td>オールインワンピュアクレンザー_*.jpg</td><td>All-in-One Pure Cleanser</td></tr>
+          <tr><td>ECMリペアアンプルトナー_*.jpg</td><td>ECM Repair Ampoule Toner</td></tr>
+          <tr><td>ECMリペアセルクリーム_*.jpg</td><td>ECM Repair Cell Cream</td></tr>
+          <tr><td>メラオーロリンアンプル_*.jpg</td><td>Mela Aurolin Ampoule</td></tr>
+          <tr><td>タイトニング_*.jpg</td><td>Tightening</td></tr>
+          <tr><td>ラインフィット_*.jpg</td><td>Line Fit</td></tr>
+          <tr><td>B-TOXPEEL_*.jpg</td><td>B-TOX PEEL</td></tr>
+          <tr><td>MASK30_*.jpg</td><td>MASK30</td></tr>
+          <tr><td>HC30-capsule_*.jpg</td><td>HC30 Capsule</td></tr>
+          <tr><td>STICK_*.jpg</td><td>HYAL FANTASTICK</td></tr>
+          <tr><td>MTSローラーフェイス_*.jpg</td><td>MTS Roller（フェイス）</td></tr>
+          <tr><td>MTSローラーヘッド_*.jpg</td><td>MTS Roller（ヘッド）</td></tr>
+          <tr><td>PDTランプ_*.jpg</td><td>PDT Lamp</td></tr>
+          <tr><td>LEDガルバニックブラシ_*.jpg</td><td>LED Galvanic Brush</td></tr>
+          <tr><td>プラズマ_*.jpg</td><td>プラズマ機器</td></tr>
+          <tr><td>フィジオショット_*.jpg</td><td>フィジオショット</td></tr>
+          <tr><td>全体写真_*.jpg</td><td>商品全体写真</td></tr>
+          <tr><td>アンプルonly.jpg</td><td>アンプル写真</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  CURAIM 基本情報リファレンス &mdash; MEGAMI合同会社 &mdash; 最終更新: 2026年3月
+</footer>
+
+<script>
+  // Nav scroll effect
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 10);
+  });
+
+  // Active nav link
+  const sections = document.querySelectorAll('.section');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>

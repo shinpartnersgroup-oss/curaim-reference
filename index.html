@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CURAIM | 資料ポータル</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;800&family=Inter:wght@400;600;800&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans JP','Inter',system-ui,sans-serif;background:#0c111d;color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px;position:relative;overflow:hidden}
+body::before{content:'';position:absolute;width:600px;height:600px;background:radial-gradient(circle,rgba(10,186,181,.2),transparent 70%);top:-20%;left:-10%;border-radius:50%;filter:blur(60px)}
+body::after{content:'';position:absolute;width:500px;height:500px;background:radial-gradient(circle,rgba(124,58,237,.15),transparent 70%);bottom:-15%;right:-5%;border-radius:50%;filter:blur(60px)}
+.container{position:relative;z-index:1;text-align:center;max-width:600px}
+.badge{display:inline-block;background:rgba(10,186,181,.12);border:1px solid rgba(10,186,181,.25);padding:5px 16px;border-radius:100px;font-size:.65rem;font-weight:700;letter-spacing:.12em;color:#0ABAB5;margin-bottom:28px;text-transform:uppercase}
+h1{font-size:clamp(2rem,5vw,3rem);font-weight:800;margin-bottom:12px;background:linear-gradient(135deg,#fff,#cbd5e1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+h1 span{background:linear-gradient(135deg,#0ABAB5,#38d9a9);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+p{color:#94a3b8;margin-bottom:48px;font-size:.92rem;line-height:1.8}
+.cards{display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
+.card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:40px 32px;width:260px;text-decoration:none;color:#fff;transition:all .4s cubic-bezier(.16,1,.3,1);position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.card.teal::before{background:linear-gradient(90deg,#0ABAB5,#38d9a9)}
+.card.purple::before{background:linear-gradient(90deg,#7C3AED,#a78bfa)}
+.card:hover{transform:translateY(-8px);background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15);box-shadow:0 24px 48px rgba(0,0,0,.3)}
+.card-icon{font-size:2rem;margin-bottom:16px}
+.card-title{font-weight:800;font-size:1.05rem;margin-bottom:8px;letter-spacing:.02em}
+.card-desc{font-size:.78rem;color:#94a3b8;line-height:1.6}
+.foot{position:relative;z-index:1;margin-top:64px;font-size:.7rem;color:#475569}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="badge">CURAIM Resource Portal</div>
+  <h1><span>CURAIM</span> 資料ポータル</h1>
+  <p>新規事業説明会 資料作成者向けリファレンス</p>
+  <div class="cards">
+    <a href="info.html" class="card teal">
+      <div class="card-icon">📋</div>
+      <div class="card-title">CURAIM 基本情報</div>
+      <div class="card-desc">会社情報・ブランド・GAMMA技術・商品リスト・施術メニュー・収益モデル・コンプライアンス</div>
+    </a>
+    <a href="market.html" class="card purple">
+      <div class="card-icon">📊</div>
+      <div class="card-title">市場データ集</div>
+      <div class="card-desc">育毛・薄毛市場・美容サロン・渡韓美容・美容医療・業務用美容機器の最新データ</div>
+    </a>
+  </div>
+</div>
+<div class="foot">MEGAMI合同会社 &mdash; 2026年3月</div>
+</body>
+</html>
